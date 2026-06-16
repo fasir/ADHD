@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Progress Report - ADHD Study</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        
+        <!-- Report Header Card -->
+        <div class="card-premium p-4 mb-4 text-center border-top border-4 border-primary" style="border-top-color: var(--brand-primary) !important;">
+          <div class="text-primary mb-2" style="font-size: 2.5rem;"><i class="bi bi-graph-down-arrow"></i></div>
+          <h2 class="fw-bold text-dark">Baseline vs. Week 8 Comparison</h2>
+          <p class="text-muted mb-0">Personalised outcome summary. All metrics are for educational reference and should not be used as clinical diagnostic criteria.</p>
+        </div>
+
+        <!-- Comparative Charts -->
+        <div class="row g-4 mb-4">
+          <!-- ASRS Chart -->
+          <div class="col-md-6">
+            <div class="card-premium p-4 text-center h-100">
+              <h5 class="fw-bold text-dark mb-1">ADHD Symptom Severity</h5>
+              <p class="text-muted small mb-3">ASRS scale score (Lower score = fewer symptoms)</p>
+              
+              <!-- SVG Bar Chart -->
+              <div class="my-4">
+                <svg width="220" height="150" viewBox="0 0 220 150" class="mx-auto">
+                  <!-- Y Axis Gridlines -->
+                  <line x1="40" y1="20" x2="200" y2="20" stroke="#f1f5f9" stroke-width="1" />
+                  <line x1="40" y1="60" x2="200" y2="60" stroke="#f1f5f9" stroke-width="1" />
+                  <line x1="40" y1="100" x2="200" y2="100" stroke="#f1f5f9" stroke-width="1" />
+                  <line x1="40" y1="120" x2="200" y2="120" stroke="#e2e8f0" stroke-width="1" />
+                  
+                  <!-- Baseline Bar (Score: 48) -->
+                  <rect x="65" y="40" width="35" height="80" fill="#cbd5e1" rx="4" />
+                  <text x="82.5" y="32" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" fill="#64748b" text-anchor="middle">48</text>
+                  
+                  <!-- Week 8 Bar (Score: 25) -->
+                  <rect x="140" y="78" width="35" height="42" fill="var(--exp-primary)" rx="4" />
+                  <text x="157.5" y="70" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" fill="var(--exp-primary)" text-anchor="middle">25</text>
+                  
+                  <!-- Axes Labels -->
+                  <text x="82.5" y="140" font-family="'Outfit', sans-serif" font-size="11" fill="#64748b" text-anchor="middle">Baseline (T0)</text>
+                  <text x="157.5" y="140" font-family="'Outfit', sans-serif" font-size="11" fill="var(--exp-primary)" text-anchor="middle" font-weight="600">Week 8 (T1)</text>
+                </svg>
+              </div>
+              <div class="badge bg-success p-2 fs-6" style="background-color: var(--exp-primary) !important;">
+                <i class="bi bi-arrow-down-short"></i> 47% Decrease in symptoms
+              </div>
+            </div>
+          </div>
+
+          <!-- DERS Chart -->
+          <div class="col-md-6">
+            <div class="card-premium p-4 text-center h-100">
+              <h5 class="fw-bold text-dark mb-1">Emotion Regulation Difficulties</h5>
+              <p class="text-muted small mb-3">DERS-SF scale score (Lower score = better regulation)</p>
+              
+              <!-- SVG Bar Chart -->
+              <div class="my-4">
+                <svg width="220" height="150" viewBox="0 0 220 150" class="mx-auto">
+                  <line x1="40" y1="20" x2="200" y2="20" stroke="#f1f5f9" stroke-width="1" />
+                  <line x1="40" y1="60" x2="200" y2="60" stroke="#f1f5f9" stroke-width="1" />
+                  <line x1="40" y1="100" x2="200" y2="100" stroke="#f1f5f9" stroke-width="1" />
+                  <line x1="40" y1="120" x2="200" y2="120" stroke="#e2e8f0" stroke-width="1" />
+                  
+                  <!-- Baseline Bar (Score: 60) -->
+                  <rect x="65" y="30" width="35" height="90" fill="#cbd5e1" rx="4" />
+                  <text x="82.5" y="22" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" fill="#64748b" text-anchor="middle">60</text>
+                  
+                  <!-- Week 8 Bar (Score: 38) -->
+                  <rect x="140" y="63" width="35" height="57" fill="var(--brand-primary)" rx="4" />
+                  <text x="157.5" y="55" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" fill="var(--brand-primary)" text-anchor="middle">38</text>
+                  
+                  <!-- Axes Labels -->
+                  <text x="82.5" y="140" font-family="'Outfit', sans-serif" font-size="11" fill="#64748b" text-anchor="middle">Baseline (T0)</text>
+                  <text x="157.5" y="140" font-family="'Outfit', sans-serif" font-size="11" fill="var(--brand-primary)" text-anchor="middle" font-weight="600">Week 8 (T1)</text>
+                </svg>
+              </div>
+              <div class="badge bg-primary p-2 fs-6" style="background-color: var(--brand-primary) !important;">
+                <i class="bi bi-arrow-down-short"></i> 36% Improvement in regulation
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plain Language Feedback -->
+        <div class="card-premium p-4 mb-4">
+          <h5 class="fw-bold text-dark border-bottom pb-2 mb-3">Understanding Your Feedback</h5>
+          <p class="leading-relaxed">
+            Your results show a positive trend. Over the 8-week period, your reported symptom levels for both attention organisation (ASRS) and emotion coping strategies (DERS) have reduced significantly. 
+          </p>
+          <p class="leading-relaxed mb-0">
+            Continuing to practice daily calendar sessions, blocking time-slots, and using task checklists will help maintain these executive gains. The final assessment takes place in 3 months.
+          </p>
+        </div>
+
+        <!-- Crossover Gated Actions -->
+        <div class="card-premium p-4 border-top border-4" id="group-action-card">
+          <!-- Filled dynamically by state -->
+          <div class="text-center py-3">
+            <h5 class="fw-bold mb-3 text-dark">Thank you for completing the primary study period</h5>
+            <button onclick="window.location.href='assessment-t2.html'" class="btn btn-primary px-5 py-2">Proceed to 3-Month Follow-Up <i class="bi bi-arrow-right ms-1"></i></button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/simulation.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const state = getSimState();
+      const actionCard = document.getElementById('group-action-card');
+
+      if (state.group === 'control') {
+        // Render waitlist crossover experience
+        actionCard.className = 'card-premium p-4 border-top border-4 border-warning';
+        actionCard.innerHTML = `
+          <div class="text-center py-2">
+            <h4 class="fw-bold text-warning mb-2" style="color: var(--ctrl-primary) !important;"><i class="bi bi-unlock-fill me-2"></i>Waitlist Crossover Unlocked!</h4>
+            <p class="text-muted mx-auto mb-4" style="max-width: 600px;">
+              As a waitlist group participant, your waiting period is now complete. You have been granted full access to the 8-week ADHD training modules.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+              <button onclick="crossoverToIntervention()" class="btn btn-success px-4 py-2" style="background-color: var(--exp-primary); border-color: var(--exp-primary);">
+                Access Active Modules <i class="bi bi-rocket-takeoff-fill ms-2"></i>
+              </button>
+              <button onclick="window.location.href='assessment-t2.html'" class="btn btn-outline-secondary px-4 py-2">
+                Simulate 3-Month Follow-Up <i class="bi bi-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    });
+
+    function crossoverToIntervention() {
+      // Set group to experimental to unlock dashboards
+      updateSimState('group', 'experimental');
+      // Reset module progress so they can click through
+      updateSimState('m1Completed', false);
+      updateSimState('m1VideoWatched', false);
+      updateSimState('m1QuizPassed', false);
+      updateSimState('m1ChecklistSubmitted', false);
+      
+      window.location.href = 'dashboard-experimental.html';
+    }
+  </script>
+</body>
+</html>

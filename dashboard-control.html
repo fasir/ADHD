@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Participant Portal - Waitlist - ADHD Study</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .countdown-cell {
+      background: var(--brand-dark);
+      color: #fff;
+      border-radius: 8px;
+      padding: 0.75rem;
+      min-width: 65px;
+      text-align: center;
+    }
+    .countdown-num {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .countdown-lbl {
+      font-size: 0.65rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+    .timeline-node {
+      position: relative;
+      padding-left: 2.5rem;
+      padding-bottom: 1.5rem;
+    }
+    .timeline-node::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--brand-gray-border);
+    }
+    .timeline-node:last-child::before {
+      display: none;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: 0;
+      top: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--text-muted);
+      z-index: 5;
+    }
+    .timeline-node.completed .timeline-dot {
+      border-color: var(--exp-primary);
+      background-color: var(--exp-primary);
+    }
+    .timeline-node.active .timeline-dot {
+      border-color: var(--ctrl-primary);
+      background-color: var(--ctrl-light);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container my-4">
+    <div class="row g-4">
+      
+      <!-- LEFT PROFILE & COUNTDOWN COLUMN -->
+      <div class="col-lg-4">
+        <div class="card-premium p-4 theme-ctrl text-center mb-4">
+          <div class="rounded-circle bg-light d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 70px; height: 70px;">
+            <i class="bi bi-clock-history text-warning fs-2" style="color: var(--ctrl-primary);"></i>
+          </div>
+          <h4 class="fw-bold text-dark mb-1">Participant #9482</h4>
+          <span class="badge bg-warning text-dark mb-3" style="background-color: var(--ctrl-primary); color: #fff !important;">Group: Waitlist (TAU)</span>
+          
+          <hr>
+          
+          <h6 class="fw-bold text-muted mb-3">Post-Assessment Countdown</h6>
+          
+          <!-- Countdown Clock Layout -->
+          <div class="d-flex justify-content-center gap-2 mb-3">
+            <div class="countdown-cell">
+              <div class="countdown-num" id="cd-days">56</div>
+              <div class="countdown-lbl">Days</div>
+            </div>
+            <div class="countdown-cell">
+              <div class="countdown-num" id="cd-hours">23</div>
+              <div class="countdown-lbl">Hrs</div>
+            </div>
+            <div class="countdown-cell">
+              <div class="countdown-num" id="cd-mins">59</div>
+              <div class="countdown-lbl">Min</div>
+            </div>
+            <div class="countdown-cell">
+              <div class="countdown-num" id="cd-secs">59</div>
+              <div class="countdown-lbl">Sec</div>
+            </div>
+          </div>
+          
+          <div class="text-muted small mt-2">
+            Target Date: <strong id="target-date-label">11 August 2026</strong>
+          </div>
+        </div>
+
+        <!-- Supportive Checklist Notice -->
+        <div class="card-premium p-3 mb-4">
+          <h6 class="fw-bold text-dark border-bottom pb-2 mb-2"><i class="bi bi-heart-pulse-fill text-danger me-1"></i>Treatment as Usual</h6>
+          <p class="small text-muted mb-0">
+            During this 8-week wait period, please continue with any current treatments, GP consults, or support routines you have in place.
+          </p>
+        </div>
+      </div>
+
+      <!-- MAIN CONTENT COLUMN -->
+      <div class="col-lg-8">
+        <!-- Dashboard Alert -->
+        <div class="alert alert-warning bg-warning p-3 d-flex align-items-center gap-3 border-warning text-amber mb-4" style="background-color: var(--ctrl-bg); border-color: var(--ctrl-border); color: var(--ctrl-text); border-radius: 12px;">
+          <i class="bi bi-info-circle-fill fs-4 text-warning" style="color: var(--ctrl-primary);"></i>
+          <div>
+            <h6 class="fw-bold mb-0">Waitlist Period Started</h6>
+            <p class="small mb-0">
+              You are assigned to the study waitlist. In 8 weeks, you will complete the post-assessment survey. <strong>Immediately after submitting that survey, you will unlock full access to the 8-module ADHD intervention.</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Schedule -->
+        <div class="card-premium p-4">
+          <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+            <h4 class="fw-bold text-dark mb-0">Your Waitlist Timeline</h4>
+            <!-- Simulate fast-track -->
+            <button onclick="fastTrackWaitlist()" class="btn btn-sm btn-outline-secondary" style="font-size: 0.75rem;">Simulate 8 Weeks Complete <i class="bi-chevron-right"></i></button>
+          </div>
+
+          <div class="timeline">
+            <!-- Timeline Item 1 -->
+            <div class="timeline-node completed">
+              <div class="timeline-dot"></div>
+              <h5 class="fw-bold text-dark mb-1">Week 0 — Baseline (T0) Survey</h5>
+              <p class="small text-muted">Completed on registration date. Demographics and baseline symptom metrics registered.</p>
+            </div>
+
+            <!-- Timeline Item 2 -->
+            <div class="timeline-node active">
+              <div class="timeline-dot"></div>
+              <h5 class="fw-bold text-dark mb-1">Week 4 — Halfway Check-in</h5>
+              <p class="small text-muted">An automated check-in message will be sent to confirm study engagement. No questionnaires will be administered.</p>
+            </div>
+
+            <!-- Timeline Item 3 -->
+            <div class="timeline-node">
+              <div class="timeline-dot"></div>
+              <h5 class="fw-bold text-dark mb-1">Week 7 — Pre-Assessment Alert</h5>
+              <p class="small text-muted">System notification sent reminding you that the Week 8 (T1) assessment opens in 7 days.</p>
+            </div>
+
+            <!-- Timeline Item 4 -->
+            <div class="timeline-node">
+              <div class="timeline-dot"></div>
+              <h5 class="fw-bold text-dark mb-1">Week 8 — Post-Intervention (T1) Assessment & Crossover</h5>
+              <p class="small text-muted">Complete the Week 8 assessment battery. Upon submission, you immediately unlock full access to the 8-week ADHD training modules!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <script src="js/simulation.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set target date to exactly 56 days from now
+      const targetDate = new Date();
+      targetDate.setDate(targetDate.getDate() + 56);
+      
+      const options = { day: 'numeric', month: 'long', year: 'numeric' };
+      document.getElementById('target-date-label').textContent = targetDate.toLocaleDateString('en-GB', options);
+
+      // Countdown Timer Simulator
+      let days = 56;
+      let hours = 23;
+      let minutes = 59;
+      let seconds = 59;
+
+      const interval = setInterval(() => {
+        seconds--;
+        if (seconds < 0) {
+          seconds = 59;
+          minutes--;
+          if (minutes < 0) {
+            minutes = 59;
+            hours--;
+            if (hours < 0) {
+              hours = 23;
+              days--;
+              if (days < 0) {
+                clearInterval(interval);
+                return;
+              }
+            }
+          }
+        }
+        
+        document.getElementById('cd-days').textContent = days;
+        document.getElementById('cd-hours').textContent = hours.toString().padStart(2, '0');
+        document.getElementById('cd-mins').textContent = minutes.toString().padStart(2, '0');
+        document.getElementById('cd-secs').textContent = seconds.toString().padStart(2, '0');
+      }, 1000);
+    });
+
+    function fastTrackWaitlist() {
+      window.location.href = 'assessment-t1.html';
+    }
+  </script>
+</body>
+</html>

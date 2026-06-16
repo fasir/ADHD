@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electronic Informed Consent - ADHD Study</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        
+        <!-- Consent Card -->
+        <div class="card-premium p-4 mt-3">
+          <div class="border-bottom pb-3 mb-4">
+            <h2 class="fw-bold text-dark">Electronic Informed Consent Form</h2>
+            <p class="text-muted mb-0">Please read and agree to each of the declarations below to participate in the research.</p>
+          </div>
+
+          <form id="consent-form">
+            <!-- Statement 1 -->
+            <label class="consent-item" for="chk-pis">
+              <input type="checkbox" id="chk-pis" class="consent-checkbox consent-gate">
+              <span class="fs-6 text-dark">
+                I confirm that I have read and understood the Participant Information Sheet (PIS) for the above study and have had the opportunity to ask questions.
+              </span>
+            </label>
+
+            <!-- Statement 2 -->
+            <label class="consent-item" for="chk-withdraw">
+              <input type="checkbox" id="chk-withdraw" class="consent-checkbox consent-gate">
+              <span class="fs-6 text-dark">
+                I understand that my participation is voluntary and that I am free to withdraw at any time, without giving any reason, and without my medical care or legal rights being affected.
+              </span>
+            </label>
+
+            <!-- Statement 3 -->
+            <label class="consent-item" for="chk-anonymised">
+              <input type="checkbox" id="chk-anonymised" class="consent-checkbox consent-gate">
+              <span class="fs-6 text-dark">
+                I agree that my anonymised data collected as part of this study may be processed, archived, and used in scientific publications, separate from my identity.
+              </span>
+            </label>
+
+            <!-- Statement 4 -->
+            <label class="consent-item" for="chk-dpdp">
+              <input type="checkbox" id="chk-dpdp" class="consent-checkbox consent-gate">
+              <span class="fs-6 text-dark">
+                I understand that my personal details (name, contact information) will be processed securely and stored in strict compliance with the India Digital Personal Data Protection Act, 2023 (DPDP Act).
+              </span>
+            </label>
+
+            <!-- Statement 5 -->
+            <label class="consent-item" for="chk-consent">
+              <input type="checkbox" id="chk-consent" class="consent-checkbox consent-gate">
+              <span class="fs-6 text-dark">
+                I voluntarily agree to take part in this online clinical trial.
+              </span>
+            </label>
+
+            <!-- Alert Notification -->
+            <div class="alert alert-info py-2 px-3 my-4 d-flex align-items-center gap-2" id="consent-alert" style="border-radius: 8px; font-size: 0.85rem;">
+              <i class="bi bi-info-circle-fill flex-shrink-0 text-info fs-5"></i>
+              <div>All statements must be ticked to activate the signature button.</div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="d-flex justify-content-between mt-4">
+              <button type="button" onclick="window.location.href='pis.html'" class="btn btn-outline-secondary px-4" style="border-radius: 8px;">
+                Back to Info
+              </button>
+              <button id="btn-submit-consent" type="submit" class="btn btn-primary px-4" style="background-color: var(--brand-primary); border-color: var(--brand-primary); border-radius: 8px;" disabled>
+                Sign and Continue <i class="bi bi-pen ms-2"></i>
+              </button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/simulation.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('consent-form');
+      const checkboxes = document.querySelectorAll('.consent-gate');
+      const submitBtn = document.getElementById('btn-submit-consent');
+      const alertPane = document.getElementById('consent-alert');
+
+      // Add change listeners to check state
+      checkboxes.forEach(chk => {
+        chk.addEventListener('change', checkConsentGating);
+      });
+
+      function checkConsentGating() {
+        let allTicked = true;
+        checkboxes.forEach(chk => {
+          if (!chk.checked) allTicked = false;
+        });
+
+        if (allTicked) {
+          submitBtn.removeAttribute('disabled');
+          alertPane.className = 'alert alert-success py-2 px-3 my-4 d-flex align-items-center gap-2';
+          alertPane.innerHTML = '<i class="bi bi-check-circle-fill text-success fs-5"></i><div>All declarations checked. Click Sign and Continue to lock your consent.</div>';
+        } else {
+          submitBtn.setAttribute('disabled', 'true');
+          alertPane.className = 'alert alert-info py-2 px-3 my-4 d-flex align-items-center gap-2';
+          alertPane.innerHTML = '<i class="bi bi-info-circle-fill text-info fs-5"></i><div>All statements must be ticked to activate the signature button.</div>';
+        }
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Save consent in state
+        updateSimState('consented', true);
+        
+        // Redirect to screening
+        window.location.href = 'eligibility-a.html';
+      });
+    });
+  </script>
+</body>
+</html>

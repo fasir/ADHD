@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Participant Information Sheet - ADHD Study</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .scroll-pane {
+      height: 380px;
+      overflow-y: scroll;
+      border: 1px solid var(--brand-gray-border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      background-color: var(--brand-gray-light);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        
+        <!-- PIS Card -->
+        <div class="card-premium p-4 mt-3">
+          <div class="border-bottom pb-3 mb-4">
+            <h2 class="fw-bold text-dark">Participant Information Sheet (PIS)</h2>
+            <p class="text-muted mb-0">Please review this document carefully before proceeding.</p>
+          </div>
+
+          <!-- Scrollable PIS Content -->
+          <div class="scroll-pane mb-4" id="pis-content-pane">
+            <h4 class="fw-bold text-dark mb-3">1. Study Purpose & Scope</h4>
+            <p>
+              This clinical research project is a Randomised Controlled Trial (RCT) evaluating a self-guided digital psychological intervention. It aims to support adults who experience ADHD symptoms in developing structured routines, planning daily activities, and improving emotional regulation.
+            </p>
+
+            <h4 class="fw-bold text-dark mb-3 mt-4">2. What Participation Involves</h4>
+            <p>
+              If you qualify and choose to participate, you will be randomly assigned (1:1) to either:
+            </p>
+            <ul>
+              <li><strong>The Experimental Group:</strong> Unlocks an 8-week structured program consisting of weekly educational videos, action checklists, short quizzes, and daily tracker modules.</li>
+              <li><strong>The Control Group (Waitlist):</strong> Placed on a waiting period for 8 weeks during which you continue normal clinical management. After 8 weeks, you are offered full access to the program.</li>
+            </ul>
+            <p>
+              Both groups will complete online assessments at Baseline (T0), Week 8 (T1), and 3 Months post-intervention (T2).
+            </p>
+
+            <h4 class="fw-bold text-dark mb-3 mt-4">3. Time Commitment & Requirements</h4>
+            <p>
+              The active phase lasts 8 weeks. Each weekly module takes approximately 30–45 minutes to complete. Online assessment batteries take 15–25 minutes at each of the three research timepoints.
+            </p>
+
+            <h4 class="fw-bold text-dark mb-3 mt-4">4. Possible Risks & Safety Protocols</h4>
+            <p>
+              There are no physical risks associated with this online program. However, reflecting on emotional symptoms can occasionally cause mild discomfort. The platform includes a standard clinical safety protocol: if any questionnaire responses indicate high scores of distress or safety concerns, your portal progress will be temporarily paused, and a supervising researcher will contact you within 24 hours to offer support or appropriate referrals.
+            </p>
+
+            <h4 class="fw-bold text-dark mb-3 mt-4">5. Right to Withdraw</h4>
+            <p>
+              Your participation is completely voluntary. You are free to withdraw from this study at any time and for any reason, without any penalty or impact on your current or future healthcare.
+            </p>
+
+            <h4 class="fw-bold text-dark mb-3 mt-4">6. Data Protection & Processing Notice (DPDP Act, 2023)</h4>
+            <p>
+              In compliance with the <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong>:
+            </p>
+            <ol>
+              <li><strong>Purpose:</strong> Your personal data (name, email) is collected solely to manage your portal registration. All research data is stored against an anonymised ID, separated from your personal profile.</li>
+              <li><strong>Security:</strong> All information is encrypted in transit using TLS 1.3 and at rest using AES-256 encryption on secure institutional servers located in India.</li>
+              <li><strong>Retention:</strong> Personal data of ineligible participants is deleted within 30 days. Active participants' data is retained for the legally mandated research archive period (5 years) and then destroyed securely.</li>
+              <li><strong>Your Rights:</strong> You may request access, corrections, or complete erasure of your data via the portal, subject to validation requirements.</li>
+            </ol>
+
+            <h4 class="fw-bold text-dark mb-3 mt-4">7. Contact Information</h4>
+            <p>
+              If you have any questions, concerns, or technical difficulties during your participation, you can contact the Lead Clinical Researcher at:
+              <br><strong>Email:</strong> research@adhd-study.org | <strong>Phone:</strong> +91 98765 43210
+            </p>
+          </div>
+
+          <!-- Status Indicator and Unlock Instruction -->
+          <div class="alert alert-warning py-2 px-3 mb-4 d-flex align-items-center gap-2" id="scroll-instruction" style="border-radius: 8px; font-size: 0.85rem;">
+            <i class="bi bi-info-circle-fill flex-shrink-0 text-warning fs-5"></i>
+            <div>Please scroll to the very bottom of the information sheet to enable the consent button.</div>
+          </div>
+
+          <!-- Gate Action Button -->
+          <div class="d-flex justify-content-between">
+            <button onclick="window.location.href='index.html'" class="btn btn-outline-secondary px-4" style="border-radius: 8px;">
+              Back to Home
+            </button>
+            <button id="btn-continue-consent" class="btn btn-primary px-4" style="background-color: var(--brand-primary); border-color: var(--brand-primary); border-radius: 8px;" disabled>
+              Continue to Consent <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/simulation.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const pane = document.getElementById('pis-content-pane');
+      const btn = document.getElementById('btn-continue-consent');
+      const instr = document.getElementById('scroll-instruction');
+
+      // Scroll event handler
+      pane.addEventListener('scroll', checkScrollPosition);
+      
+      function checkScrollPosition() {
+        // Calculate scroll progress. Allow 5px tolerance for different screen zoom levels.
+        const scrollDifference = pane.scrollHeight - pane.scrollTop - pane.clientHeight;
+        if (scrollDifference <= 5) {
+          btn.removeAttribute('disabled');
+          instr.className = 'alert alert-success py-2 px-3 mb-4 d-flex align-items-center gap-2';
+          instr.innerHTML = '<i class="bi bi-check-circle-fill text-success fs-5"></i><div>Document read confirmed. You may now continue.</div>';
+          pane.removeEventListener('scroll', checkScrollPosition);
+        }
+      }
+
+      // Check if scrollbar is visible at all (in case of very large high-res screens)
+      if (pane.scrollHeight <= pane.clientHeight) {
+        btn.removeAttribute('disabled');
+        instr.classList.add('d-none');
+      }
+
+      btn.addEventListener('click', () => {
+        window.location.href = 'consent.html';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Participant Portal - Active Intervention - ADHD Study</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .module-content-pane {
+      background: #ffffff;
+      border: 1px solid var(--exp-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1rem;
+    }
+    .video-mock {
+      background: #1e293b;
+      height: 250px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+    }
+    .video-mock:hover {
+      background: #0f172a;
+    }
+    .video-play-btn {
+      font-size: 4rem;
+      color: var(--exp-primary);
+      transition: transform 0.2s ease;
+    }
+    .video-mock:hover .video-play-btn {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container my-4">
+    <div class="row g-4">
+      
+      <!-- LEFT PROFILE & PROGRESS COLUMN -->
+      <div class="col-lg-4">
+        <div class="card-premium p-4 theme-exp text-center mb-4">
+          <div class="rounded-circle bg-light d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 70px; height: 70px;">
+            <i class="bi bi-person-fill text-teal fs-2" style="color: var(--exp-primary);"></i>
+          </div>
+          <h4 class="fw-bold text-dark mb-1">Participant #9482</h4>
+          <span class="badge bg-teal mb-3" style="background-color: var(--exp-primary);">Group: Intervention</span>
+          
+          <hr>
+          
+          <h6 class="fw-bold text-muted mb-3">Intervention Progress</h6>
+          
+          <!-- Circular Progress Bar -->
+          <div class="dashboard-stat-circle" id="prog-circle" style="--progress-val: 0;">
+            <div class="dashboard-stat-circle-inner">
+              <span class="fs-4 fw-bold text-teal" id="prog-text">0%</span>
+              <span class="text-muted" style="font-size:0.65rem;">Completed</span>
+            </div>
+          </div>
+          
+          <div class="text-muted mt-3 small">
+            Modules Completed: <strong id="prog-modules-ratio">0 / 8</strong>
+          </div>
+        </div>
+
+        <!-- Weekly Reminders Notice -->
+        <div class="card-premium p-3 mb-4">
+          <h6 class="fw-bold text-dark border-bottom pb-2 mb-2"><i class="bi bi-bell-fill text-warning me-1"></i>Automated Reminders</h6>
+          <ul class="list-unstyled mb-0 small text-muted">
+            <li class="mb-2"><i class="bi bi-envelope-open-fill text-primary me-2"></i><strong>Next Module Alert:</strong> Unlocks weekly. SMS/Email notification sent.</li>
+            <li><i class="bi bi-chat-left-dots-fill text-teal me-2" style="color: var(--exp-primary);"></i><strong>Engagement Check:</strong> Inactivity for 4 days triggers a gentle email reminder.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- MAIN CONTENT COLUMN -->
+      <div class="col-lg-8">
+        <!-- Dashboard Alert -->
+        <div class="alert alert-teal bg-teal p-3 d-flex align-items-center gap-3 border-teal text-teal mb-4" id="module-alert-box" style="background-color: var(--exp-bg); border-color: var(--exp-border); color: var(--exp-text); border-radius:12px;">
+          <i class="bi bi-info-circle-fill fs-4 text-teal" style="color: var(--exp-primary);"></i>
+          <div>
+            <h6 class="fw-bold mb-0">Module 1 is Unlocked!</h6>
+            <p class="small mb-0">Watch the psychoeducation session, pass the short quiz, and submit your action plan checklist to complete this week's module.</p>
+          </div>
+        </div>
+
+        <!-- Modules List -->
+        <div class="card-premium p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="fw-bold text-dark mb-0">Your 8-Week Modules</h4>
+            <!-- Shortcut to T1 for testing -->
+            <button onclick="fastTrackToT1()" class="btn btn-sm btn-outline-secondary" style="font-size: 0.75rem;">Simulate 8 Weeks Complete <i class="bi bi-chevron-right"></i></button>
+          </div>
+
+          <div class="d-flex flex-column gap-3">
+            
+            <!-- Module 1: Unlocked -->
+            <div class="module-item active" id="mod1-card">
+              <div class="d-flex justify-content-between align-items-center cursor-pointer" onclick="toggleModule1Content()">
+                <div>
+                  <h5 class="fw-bold text-dark mb-1">Module 1 — Introduction & Psychoeducation</h5>
+                  <p class="text-muted small mb-0">Understand ADHD executive dysfunction and task management.</p>
+                </div>
+                <div class="text-teal fs-4" id="mod1-status-icon">
+                  <i class="bi bi-chevron-down" id="mod1-chevron"></i>
+                </div>
+              </div>
+
+              <!-- Module 1 Expandable Content Pane -->
+              <div class="module-content-pane d-none" id="mod1-content">
+                
+                <!-- Component 1: Video Session -->
+                <div class="mb-4">
+                  <h6 class="fw-bold text-dark mb-2"><i class="bi bi-play-btn-fill text-danger me-2"></i>1. Watch Weekly Educational Video (10 mins)</h6>
+                  <div class="video-mock" id="video-btn">
+                    <div class="text-center" id="video-inner">
+                      <i class="bi bi-play-circle-fill video-play-btn"></i>
+                      <h6 class="fw-bold mt-2">Start psychoeducation session video</h6>
+                      <p class="small text-white-50">Visual guides for scheduling daily tasks</p>
+                    </div>
+                  </div>
+                  <div class="text-success mt-2 small d-none" id="video-success-label">
+                    <i class="bi bi-check-circle-fill me-1"></i> Video Completed
+                  </div>
+                </div>
+
+                <!-- Component 2: Educational Quiz -->
+                <div class="mb-4 border-top pt-3">
+                  <h6 class="fw-bold text-dark mb-3"><i class="bi-patch-question-fill text-warning me-2"></i>2. Complete Module 1 Quiz</h6>
+                  <div id="quiz-block">
+                    <p class="small text-muted mb-2">What does ADHD-related executive dysfunction primarily impact?</p>
+                    <div class="d-flex flex-column gap-2 small">
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="m1q1" id="m1q1a" value="wrong">
+                        <label class="form-check-label" for="m1q1a">Long-term memory storage</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="m1q1" id="m1q1b" value="correct">
+                        <label class="form-check-label fw-semibold" for="m1q1b">Organising tasks, focus shifting, and working memory</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="m1q1" id="m1q1c" value="wrong">
+                        <label class="form-check-label" for="m1q1c">Sensory hearing perception</label>
+                      </div>
+                    </div>
+                    <button onclick="submitQuiz()" class="btn btn-sm btn-primary mt-3 px-3" id="btn-quiz-submit">Submit Answer</button>
+                    <div class="text-success mt-2 small d-none" id="quiz-success-label">
+                      <i class="bi bi-check-circle-fill me-1"></i> Quiz Passed
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Component 3: Action Plan Checklist -->
+                <div class="mb-4 border-top pt-3">
+                  <h6 class="fw-bold text-dark mb-2"><i class="bi bi-check2-square text-success me-2"></i>3. Create Your Weekly Action Plan</h6>
+                  <p class="small text-muted">Select at least two executive routines you commit to starting this week:</p>
+                  
+                  <div class="d-flex flex-column gap-2 small mb-3" id="checklist-group">
+                    <div class="form-check">
+                      <input class="form-check-input checklist-gate" type="checkbox" id="m1chk1" style="accent-color: var(--exp-primary);">
+                      <label class="form-check-label" for="m1chk1">Set aside a 10-minute block every morning to review my calendar</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input checklist-gate" type="checkbox" id="m1chk2" style="accent-color: var(--exp-primary);">
+                      <label class="form-check-label" for="m1chk2">Identify my primary cognitive distraction and mute my phone during work</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input checklist-gate" type="checkbox" id="m1chk3" style="accent-color: var(--exp-primary);">
+                      <label class="form-check-label" for="m1chk3">Write down tasks in a single physical or digital notepad (no sticky notes)</label>
+                    </div>
+                  </div>
+                  <button onclick="submitChecklist()" class="btn btn-sm btn-primary px-3" id="btn-checklist-submit">Submit Action Plan</button>
+                  <div class="text-success mt-2 small d-none" id="checklist-success-label">
+                    <i class="bi bi-check-circle-fill me-1"></i> Action Plan Logged
+                  </div>
+                </div>
+
+                <!-- Completion Status Notification -->
+                <div class="alert alert-success d-none p-3 mb-0 text-center" id="module-complete-pane" style="border-radius:8px;">
+                  <i class="bi bi-trophy-fill text-success fs-4 mb-2"></i>
+                  <h6 class="fw-bold">Module 1 Completed!</h6>
+                  <p class="small mb-0">Great job. You have completed the requirements. Module 2 will unlock in 7 days.</p>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Module 2: Locked -->
+            <div class="module-item locked">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="fw-bold text-dark mb-1">Module 2 — Planning & Routine Building</h5>
+                  <p class="text-muted small mb-0">Learn routines to reduce decision fatigue.</p>
+                </div>
+                <div class="text-muted fs-4">
+                  <i class="bi bi-lock-fill"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Module 3-8: Represented as locked -->
+            <div class="module-item locked">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="fw-bold text-dark mb-1">Modules 3–8 — Executive Tactics & Maintenance</h5>
+                  <p class="text-muted small mb-0">Time chunking, cognitive defusion, emotional regulation, and habit reinforcement.</p>
+                </div>
+                <div class="text-muted fs-4">
+                  <i class="bi bi-lock-fill"></i>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <script src="js/simulation.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      syncDashboardState();
+    });
+
+    function toggleModule1Content() {
+      const pane = document.getElementById('mod1-content');
+      const chev = document.getElementById('mod1-chevron');
+      if (pane.classList.contains('d-none')) {
+        pane.classList.remove('d-none');
+        chev.className = 'bi bi-chevron-up';
+      } else {
+        pane.classList.add('d-none');
+        chev.className = 'bi bi-chevron-down';
+      }
+    }
+
+    // Video play simulator
+    document.getElementById('video-btn').addEventListener('click', function() {
+      const inner = document.getElementById('video-inner');
+      inner.innerHTML = '<div class="spinner-border text-teal mb-2" role="status" style="width:3rem; height:3rem;"></div><h6>Buffering psychoeducation video...</h6>';
+      
+      setTimeout(() => {
+        inner.innerHTML = '<h5>🎬 Psychoeducation Video is Playing</h5><p class="small text-muted mb-0">Elapsed time: 10 mins (Simulated)</p>';
+        document.getElementById('video-success-label').classList.remove('d-none');
+        updateSimState('m1VideoWatched', true);
+        checkAllRequirements();
+      }, 1500);
+    });
+
+    // Quiz submit
+    function submitQuiz() {
+      const selected = document.querySelector('input[name="m1q1"]:checked');
+      if (!selected) {
+        alert('Please select an option.');
+        return;
+      }
+      
+      if (selected.value === 'correct') {
+        document.getElementById('quiz-block').classList.add('d-none');
+        document.getElementById('quiz-success-label').classList.remove('d-none');
+        updateSimState('m1QuizPassed', true);
+        checkAllRequirements();
+      } else {
+        alert('Incorrect answer. Please review the material and try again.');
+      }
+    }
+
+    // Checklist submit
+    function submitChecklist() {
+      const checkedCount = document.querySelectorAll('.checklist-gate:checked').length;
+      if (checkedCount < 2) {
+        alert('Please select at least 2 commitments to submit.');
+        return;
+      }
+
+      document.getElementById('checklist-group').classList.add('d-none');
+      document.getElementById('btn-checklist-submit').classList.add('d-none');
+      document.getElementById('checklist-success-label').classList.remove('d-none');
+      updateSimState('m1ChecklistSubmitted', true);
+      checkAllRequirements();
+    }
+
+    function checkAllRequirements() {
+      const state = getSimState();
+      if (state.m1VideoWatched && state.m1QuizPassed && state.m1ChecklistSubmitted) {
+        updateSimState('m1Completed', true);
+        syncDashboardState();
+      }
+    }
+
+    function syncDashboardState() {
+      const state = getSimState();
+      let completedRatio = 0;
+      
+      // Update UI if Module 1 is finished
+      if (state.m1Completed) {
+        completedRatio = 12.5; // 1 of 8 is 12.5%
+        document.getElementById('prog-circle').style.setProperty('--progress-val', 12.5);
+        document.getElementById('prog-text').textContent = '12.5%';
+        document.getElementById('prog-modules-ratio').textContent = '1 / 8';
+        
+        // Style Module 1 completed
+        document.getElementById('mod1-card').className = 'module-item completed';
+        document.getElementById('mod1-status-icon').innerHTML = '<i class="bi bi-patch-check-fill text-success fs-4"></i>';
+        
+        // Show complete banner inside module
+        document.getElementById('mod1-content').classList.remove('d-none');
+        document.getElementById('module-complete-pane').classList.remove('d-none');
+        document.getElementById('video-success-label').classList.remove('d-none');
+        document.getElementById('quiz-block').classList.add('d-none');
+        document.getElementById('quiz-success-label').classList.remove('d-none');
+        document.getElementById('checklist-group').classList.add('d-none');
+        document.getElementById('btn-checklist-submit').classList.add('d-none');
+        document.getElementById('checklist-success-label').classList.remove('d-none');
+        
+        // Clear main alert
+        document.getElementById('module-alert-box').className = 'alert alert-success d-flex align-items-center gap-3 border-success text-success mb-4';
+        document.getElementById('module-alert-box').innerHTML = '<i class="bi bi-check-circle-fill fs-4"></i><div><h6 class="fw-bold mb-0">Module 1 Complete!</h6><p class="small mb-0">You are all set for this week. Module 2 will unlock in 7 days.</p></div>';
+      }
+    }
+
+    function fastTrackToT1() {
+      // Simulate completing all 8 modules to trigger Week 8 assessment (T1)
+      updateSimState('m1Completed', true);
+      window.location.href = 'assessment-t1.html';
+    }
+  </script>
+</body>
+</html>

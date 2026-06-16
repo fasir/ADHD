@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3-Month Follow-Up Assessment T2 - ADHD Study</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Safety Warning Overlay (Shared) -->
+  <div class="safety-overlay" id="suicidality-safety-overlay">
+    <div class="safety-card p-4 text-center">
+      <div class="text-danger mb-3" style="font-size: 4rem;">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+      </div>
+      <h3 class="fw-bold text-danger mb-3">We are concerned about your wellbeing</h3>
+      <div class="text-start p-3 bg-light rounded border-start border-4 border-danger mb-4 text-dark" style="font-size:0.95rem;">
+        <p class="mb-2">Your response indicates that you are currently experiencing high distress or thoughts of self-harm.</p>
+        <p class="mb-2"><strong>Please contact your GP or reach out to immediate support:</strong></p>
+        <ul class="mb-0">
+          <li><strong>Mental Health Helpline (India):</strong> 1800-599-0019 (KIRAN)</li>
+          <li><strong>Vandrevala Foundation Helpline:</strong> +91 9999 666 555</li>
+          <li>If you are in immediate danger, please contact emergency services: <strong>112 / 100</strong>.</li>
+        </ul>
+      </div>
+      <p class="text-muted small">Your study portal access has been paused. A clinical supervisor will reach out to you within 24 hours.</p>
+      <button onclick="window.location.href='index.html'" class="btn btn-danger px-5 py-2 mt-2" style="border-radius: 8px;">
+        Return to Portal
+      </button>
+    </div>
+  </div>
+
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+
+        <!-- ASSESSMENT CARD -->
+        <div class="card-premium p-4 mt-3">
+          <div class="border-bottom pb-3 mb-4">
+            <h2 class="fw-bold text-dark">3-Month Follow-Up Questionnaire (T2)</h2>
+            <p class="text-muted mb-0">This is the final research step to evaluate long-term maintenance of gains.</p>
+          </div>
+
+          <form id="t2-form">
+            <!-- DERS-SF Block -->
+            <div class="mb-4">
+              <h4 class="fw-bold text-indigo mb-3" style="color: var(--brand-primary);"><i class="bi bi-calendar2-heart-fill me-2"></i>Emotion Regulation Update (DERS-SF)</h4>
+              
+              <div class="asrs-grid-row row mx-0">
+                <div class="col-lg-6 fw-medium text-dark py-2">1. I pay attention to how I feel.</div>
+                <div class="col-lg-6 py-2">
+                  <div class="asrs-options">
+                    <label class="asrs-option-circle"><input type="radio" name="t2ders1" value="1" required><span class="asrs-option-label">Almost Never</span></label>
+                    <label class="asrs-option-circle"><input type="radio" name="t2ders1" value="2"><span class="asrs-option-label">Sometimes</span></label>
+                    <label class="asrs-option-circle"><input type="radio" name="t2ders1" value="3"><span class="asrs-option-label">Half the time</span></label>
+                    <label class="asrs-option-circle"><input type="radio" name="t2ders1" value="4"><span class="asrs-option-label">Most of time</span></label>
+                    <label class="asrs-option-circle"><input type="radio" name="t2ders1" value="5"><span class="asrs-option-label">Almost Always</span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Wellbeing Safety check (MADRS Item 10) -->
+            <div class="mb-4 p-3 bg-light rounded border border-warning" style="border-left: 6px solid var(--safety-primary) !important;">
+              <label class="form-label fw-bold mb-2">Wellbeing Assessment (MADRS-SR Item 10)</label>
+              
+              <div class="d-flex flex-column gap-2">
+                <div class="form-check">
+                  <input class="form-check-input safety-trigger-chk" type="radio" name="t2madrs10" id="t2madrs0" value="0" required>
+                  <label class="form-check-label" for="t2madrs0">0 — Enjoying life, or taking it as it comes.</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input safety-trigger-chk" type="radio" name="t2madrs10" id="t2madrs1" value="1">
+                  <label class="form-check-label" for="t2madrs1">1 — Weary of life; only fleeting thoughts of death.</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input safety-trigger-chk" type="radio" name="t2madrs10" id="t2madrs2" value="2">
+                  <label class="form-check-label" for="t2madrs2">2 — Tired of life, but no suicidal plans.</label>
+                </div>
+                <!-- Warnings -->
+                <div class="form-check">
+                  <input class="form-check-input safety-trigger-chk" type="radio" name="t2madrs10" id="t2madrs4" value="4">
+                  <label class="form-check-label text-danger fw-semibold" for="t2madrs4">4 — Active thoughts of suicide; feeling that suicide is a way out.</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Medication changes -->
+            <div class="mb-4 border-top pt-4">
+              <h4 class="fw-bold text-dark mb-3">Treatment / Medication Update</h4>
+              <label for="t2-med-change" class="form-label">Have you adjusted your ADHD medication dosage or started any other counseling treatments since Week 8?</label>
+              <select class="form-select" id="t2-med-change" required>
+                <option value="" disabled selected>Select...</option>
+                <option value="no">No changes since Week 8</option>
+                <option value="yes">Yes, changed treatment/dosage (please details in final comments)</option>
+              </select>
+            </div>
+
+            <!-- Results Opt-In (DPDP Act) -->
+            <div class="mb-4 p-3 rounded" style="background-color: var(--brand-primary-light); border: 1px solid var(--brand-gray-border);">
+              <h5 class="fw-bold text-indigo mb-2" style="color: var(--brand-primary);">Results Notification Consent</h5>
+              <p class="small text-muted mb-3">
+                The results of this research will be published in scientific journals, usually within 6–12 months. Would you like us to email you a plain-language summary of the findings once they are available?
+              </p>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="results_opt" id="opt-yes" value="yes" required style="accent-color: var(--brand-primary);">
+                <label class="form-check-label text-dark fw-medium" for="opt-yes">Yes, email me the plain-language summary</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="results_opt" id="opt-no" value="no" style="accent-color: var(--brand-primary);">
+                <label class="form-check-label text-muted" for="opt-no">No thanks, I do not wish to be contacted</label>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+              <button type="button" onclick="window.location.href='report.html'" class="btn btn-outline-secondary px-4" style="border-radius: 8px;">Back</button>
+              <button type="submit" class="btn btn-success px-4" style="border-radius: 8px;">Finish Trial Survey <i class="bi bi-flag-fill ms-1"></i></button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/simulation.js"></script>
+  <script>
+    // Suicidality Check
+    document.querySelectorAll('.safety-trigger-chk').forEach(input => {
+      input.addEventListener('change', function() {
+        const score = parseInt(this.value);
+        if (score >= 4) {
+          updateSimState('screeningApproved', 'rejected');
+          document.getElementById('suicidality-safety-overlay').classList.add('active');
+        }
+      });
+    });
+
+    document.getElementById('t2-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      if (!this.checkValidity()) {
+        alert('Please answer all required questions.');
+        return;
+      }
+
+      // Check results notification opt in
+      const optYes = document.getElementById('opt-yes').checked;
+      updateSimState('t2Completed', true);
+      
+      // Save opt-in flag
+      const state = getSimState();
+      state.results_notification_opt_in = optYes;
+      saveSimState(state);
+
+      window.location.href = 'study-complete.html';
+    });
+  </script>
+</body>
+</html>
