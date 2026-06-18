@@ -19,8 +19,29 @@
               <h1 class="fw-bold text-dark mb-1"><i class="bi bi-shield-check text-primary me-2"></i>Researcher Admin Console</h1>
               <p class="text-muted mb-0">Clinical Trial Management & Participant Eligibility Verification Portal</p>
             </div>
-            <div class="d-flex gap-2">
-              <a href="upload-docs.html" class="btn btn-outline-primary btn-sm"><i class="bi bi-arrow-left me-1"></i> Return to Participant Portal</a>
+            <div class="d-flex align-items-center gap-2">
+              <!-- Notification Bell & Dropdown Wrapper -->
+              <div class="position-relative" id="notification-wrapper">
+                <button id="notification-btn" class="btn btn-light btn-sm position-relative p-0" aria-label="Notifications">
+                  <i class="bi bi-bell-fill text-secondary"></i>
+                  <span id="notification-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-light" style="font-size: 0.65rem; display: none;">
+                    0
+                  </span>
+                </button>
+                
+                <!-- Notification Dropdown Menu -->
+                <div id="notification-menu" class="card-premium position-absolute mt-2">
+                  <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                    <h6 class="fw-bold text-dark mb-0"><i class="bi bi-bell-fill text-primary me-2"></i>Notifications</h6>
+                    <button id="clear-notifications" class="btn btn-link btn-xs p-0 text-decoration-none text-muted small" style="font-size: 0.75rem;">Clear all</button>
+                  </div>
+                  <div id="notification-list" class="d-flex flex-column gap-2" style="max-height: 250px; overflow-y: auto;">
+                    <!-- Dynamically populated notifications -->
+                  </div>
+                </div>
+              </div>
+
+              <a href="index.html" class="btn btn-outline-primary btn-sm"><i class="bi bi-arrow-left me-1"></i> Return to Participant Portal</a>
               <button onclick="resetSimData()" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash3 me-1"></i> Reset Global Simulation State</button>
             </div>
           </div>
@@ -128,6 +149,9 @@
       } else if (state.screeningApproved === 'rejected') {
         showRejected();
       }
+
+      // Initialize Notification System
+      initNotifications();
     });
 
     function showApproved() {
@@ -138,6 +162,107 @@
     function showRejected() {
       document.getElementById('action-buttons-group').classList.add('d-none');
       document.getElementById('action-rejected-label').classList.remove('d-none');
+    }
+
+    // Notification System Logic
+    function initNotifications() {
+      const notifBtn = document.getElementById('notification-btn');
+      const notifMenu = document.getElementById('notification-menu');
+      
+      if (!notifBtn || !notifMenu) return;
+
+      notifBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        notifMenu.classList.toggle('show');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!notifMenu.contains(e.target) && e.target !== notifBtn) {
+          notifMenu.classList.remove('show');
+        }
+      });
+
+      document.getElementById('clear-notifications').addEventListener('click', () => {
+        document.getElementById('notification-list').innerHTML = `
+          <div class="text-center text-muted py-3">
+            <i class="bi bi-bell-slash fs-4 d-block mb-1 text-secondary"></i>
+            No new notifications
+          </div>
+        `;
+        const badge = document.getElementById('notification-badge');
+        badge.style.display = 'none';
+        badge.textContent = '0';
+      });
+
+      loadNotifications();
+    }
+
+    function loadNotifications() {
+      const simState = getSimState();
+      const notifList = document.getElementById('notification-list');
+      const notifBadge = document.getElementById('notification-badge');
+      
+      if (!notifList || !notifBadge) return;
+
+      notifList.innerHTML = '';
+      let unreadCount = 0;
+
+      // Notification 1: Document Review
+      if (simState.screeningApproved === 'pending') {
+        unreadCount++;
+        notifList.innerHTML += `
+          <div class="notification-item unread">
+            <div class="d-flex justify-content-between align-items-start">
+              <span class="badge bg-warning text-dark mb-1" style="font-size: 0.65rem;">Action Required</span>
+              <small class="text-muted">Just now</small>
+            </div>
+            <div class="fw-semibold text-dark mb-1">Pending Verification Queue</div>
+            <div class="text-muted" style="font-size: 0.8rem;">Participant #9482 submitted diagnostic_letter.pdf for verification.</div>
+          </div>
+        `;
+      } else if (simState.screeningApproved === 'approved') {
+        const groupName = (simState.group || 'unassigned').toUpperCase();
+        notifList.innerHTML += `
+          <div class="notification-item">
+            <div class="d-flex justify-content-between align-items-start">
+              <span class="badge bg-success mb-1" style="font-size: 0.65rem;">Completed</span>
+              <small class="text-muted">Just now</small>
+            </div>
+            <div class="fw-semibold text-dark mb-1">Participant #9482 Approved</div>
+            <div class="text-muted" style="font-size: 0.8rem;">Participant approved and randomized 1:1 to: <strong>${groupName}</strong>.</div>
+          </div>
+        `;
+      } else if (simState.screeningApproved === 'rejected') {
+        notifList.innerHTML += `
+          <div class="notification-item">
+            <div class="d-flex justify-content-between align-items-start">
+              <span class="badge bg-danger mb-1" style="font-size: 0.65rem;">Rejected</span>
+              <small class="text-muted">Just now</small>
+            </div>
+            <div class="fw-semibold text-dark mb-1">Participant #9482 Ineligible</div>
+            <div class="text-muted" style="font-size: 0.8rem;">Participant verified and marked as ineligible.</div>
+          </div>
+        `;
+      }
+
+      // Notification 2: System configuration notification
+      notifList.innerHTML += `
+        <div class="notification-item">
+          <div class="d-flex justify-content-between align-items-start">
+            <span class="badge mb-1" style="font-size: 0.65rem; background: var(--brand-primary); color: white;">System</span>
+            <small class="text-muted">10m ago</small>
+          </div>
+          <div class="fw-semibold text-dark mb-1">Clinical Protocol Active</div>
+          <div class="text-muted" style="font-size: 0.8rem;">ADHD study randomization model initialized successfully.</div>
+        </div>
+      `;
+
+      if (unreadCount > 0) {
+        notifBadge.style.display = 'block';
+        notifBadge.textContent = unreadCount;
+      } else {
+        notifBadge.style.display = 'none';
+      }
     }
 
     function approveParticipant(isApproved) {
@@ -156,6 +281,7 @@
         showRejected();
         alert('Verification Rejected.\nParticipant marked as Ineligible.');
       }
+      loadNotifications();
     }
   </script>
 </body>

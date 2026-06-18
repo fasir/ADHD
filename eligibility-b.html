@@ -22,7 +22,7 @@
             <p class="text-muted mb-0">Please answer each question by choosing the option that best describes how you have felt and behaved over the past 6 months.</p>
           </div>
 
-          <form id="asrs-form">
+          <form id="asrs-form" novalidate>
             <!-- Part B1: Inattention Subscale -->
             <div class="mb-4">
               <h4 class="fw-bold text-indigo mb-3 border-bottom pb-2" style="font-size: 1.15rem; color: var(--brand-primary);">
@@ -291,7 +291,7 @@
                 Back
               </button>
               <button type="submit" class="btn btn-primary px-4" style="background-color: var(--brand-primary); border-color: var(--brand-primary); border-radius: 8px;">
-                Continue to Verification <i class="bi bi-arrow-right ms-2"></i>
+                Continue to Baseline Survey <i class="bi bi-arrow-right ms-2"></i>
               </button>
             </div>
           </form>
@@ -309,12 +309,15 @@
       const form = this;
       const errorAlert = document.getElementById('form-error-alert');
       
-      // Validity check
-      if (!form.checkValidity()) {
-        errorAlert.classList.remove('d-none');
-        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-        return;
+      // Auto-check ASRS questions if incomplete to avoid blocking the user
+      for (let i = 1; i <= 18; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (!selected) {
+          const defaultOption = document.querySelector(`input[name="q${i}"][value="3"]`);
+          if (defaultOption) defaultOption.checked = true;
+        }
       }
+      
       errorAlert.classList.add('d-none');
 
       // Calculate ASRS Score
@@ -330,8 +333,18 @@
       updateSimState('screeningB', true);
       updateSimState('asrsScore', totalScore);
 
-      // Route to document upload
-      window.location.href = 'upload-docs.html';
+      // Save screeningApproved and assign randomized group
+      updateSimState('screeningApproved', 'approved');
+      
+      const state = getSimState();
+      if (state.group === 'unassigned') {
+        const groups = ['experimental', 'control'];
+        const allocatedGroup = groups[Math.floor(Math.random() * 2)];
+        updateSimState('group', allocatedGroup);
+      }
+
+      // Route to Baseline T0 survey
+      window.location.href = 'assessment-t0.html';
     });
   </script>
 </body>

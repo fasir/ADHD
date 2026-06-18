@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,24 +9,27 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
   <div class="container my-5">
     <div class="row justify-content-center">
       <div class="col-lg-8">
-        
+
         <!-- Questionnaire Card -->
         <div class="card-premium p-4 mt-3" id="eligibility-card">
           <div class="border-bottom pb-3 mb-4">
             <h2 class="fw-bold text-dark">Eligibility Screening — Part A</h2>
-            <p class="text-muted mb-0">Please answer all of the questions below honestly. These answers help confirm if you can safely participate in the trial.</p>
+            <p class="text-muted mb-0">Please answer all of the questions below honestly. These answers help confirm if
+              you can safely participate in the trial.</p>
           </div>
 
           <form id="eligibility-form">
             <!-- INCLUSION CRITERIA -->
             <div class="mb-4">
-              <h4 class="fw-bold text-primary mb-3 border-bottom pb-2" style="font-size: 1.1rem;">Inclusion Criteria</h4>
-              
+              <h4 class="fw-bold text-primary mb-3 border-bottom pb-2" style="font-size: 1.1rem;">Inclusion Criteria
+              </h4>
+
               <!-- Inc Q1 -->
               <div class="row mb-3 align-items-center">
                 <div class="col-md-9">
@@ -63,7 +67,8 @@
               <!-- Inc Q3 -->
               <div class="row mb-3 align-items-center">
                 <div class="col-md-9">
-                  <label class="form-label mb-0">3. Are you currently experiencing difficulties with organising daily tasks and schedules?</label>
+                  <label class="form-label mb-0">3. Are you currently experiencing difficulties with organising daily
+                    tasks and schedules?</label>
                 </div>
                 <div class="col-md-3 mt-2 mt-md-0 d-flex gap-3">
                   <div class="form-check">
@@ -80,7 +85,8 @@
               <!-- Inc Q4 -->
               <div class="row mb-3 align-items-center">
                 <div class="col-md-9">
-                  <label class="form-label mb-0">4. Do you have reliable access to a computer or smartphone with internet capability?</label>
+                  <label class="form-label mb-0">4. Do you have reliable access to a computer or smartphone with
+                    internet capability?</label>
                 </div>
                 <div class="col-md-3 mt-2 mt-md-0 d-flex gap-3">
                   <div class="form-check">
@@ -97,7 +103,8 @@
               <!-- Inc Q5 -->
               <div class="row mb-3 align-items-center">
                 <div class="col-md-9">
-                  <label class="form-label mb-0">5. Are you available and willing to participate for the full study period (~20 weeks total)?</label>
+                  <label class="form-label mb-0">5. Are you available and willing to participate for the full study
+                    period (~20 weeks total)?</label>
                 </div>
                 <div class="col-md-3 mt-2 mt-md-0 d-flex gap-3">
                   <div class="form-check">
@@ -114,7 +121,8 @@
               <!-- Inc Q6 -->
               <div class="row mb-3 align-items-center">
                 <div class="col-md-9">
-                  <label class="form-label mb-0">6. If you take ADHD medication, has your dosage been stable for the last 4 weeks or longer? (Select Yes if not on medication)</label>
+                  <label class="form-label mb-0">6. If you take ADHD medication, has your dosage been stable for the
+                    last 4 weeks or longer? (Select Yes if not on medication)</label>
                 </div>
                 <div class="col-md-3 mt-2 mt-md-0 d-flex gap-3">
                   <div class="form-check">
@@ -133,11 +141,12 @@
             <!-- EXCLUSION CRITERIA -->
             <div class="mb-4">
               <h4 class="fw-bold text-danger mb-3 border-bottom pb-2" style="font-size: 1.1rem;">Exclusion Criteria</h4>
-              
+
               <!-- Exc Q1 -->
               <div class="row mb-3 align-items-center">
                 <div class="col-md-9">
-                  <label class="form-label mb-0">1. Have you ever been diagnosed with Borderline Personality Disorder, Antisocial Personality Disorder, or Bipolar Disorder?</label>
+                  <label class="form-label mb-0">1. Have you ever been diagnosed with Borderline Personality Disorder,
+                    Antisocial Personality Disorder, or Bipolar Disorder?</label>
                 </div>
                 <div class="col-md-3 mt-2 mt-md-0 d-flex gap-3">
                   <div class="form-check">
@@ -154,7 +163,8 @@
               <!-- Exc Q2 -->
               <div class="row mb-3 align-items-center">
                 <div class="col-md-9">
-                  <label class="form-label mb-0">2. Do you currently experience ongoing substance abuse issues (e.g. drug/alcohol dependence)?</label>
+                  <label class="form-label mb-0">2. Do you currently experience ongoing substance abuse issues (e.g.
+                    drug/alcohol dependence)?</label>
                 </div>
                 <div class="col-md-3 mt-2 mt-md-0 d-flex gap-3">
                   <div class="form-check">
@@ -171,7 +181,8 @@
               <!-- Exc Q3 -->
               <div class="row mb-3 align-items-center">
                 <div class="col-md-9">
-                  <label class="form-label mb-0">3. Are you currently receiving another psychological or therapeutic treatment for ADHD?</label>
+                  <label class="form-label mb-0">3. Are you currently receiving another psychological or therapeutic
+                    treatment for ADHD?</label>
                 </div>
                 <div class="col-md-3 mt-2 mt-md-0 d-flex gap-3">
                   <div class="form-check">
@@ -205,16 +216,19 @@
             </div>
 
             <!-- Error message if not all answered -->
-            <div class="alert alert-danger py-2 px-3 mb-3 d-none" id="form-error-alert" style="border-radius: 8px; font-size: 0.85rem;">
+            <div class="alert alert-danger py-2 px-3 mb-3 d-none" id="form-error-alert"
+              style="border-radius: 8px; font-size: 0.85rem;">
               <i class="bi bi-exclamation-triangle-fill me-2"></i> Please answer all questions before submitting.
             </div>
 
             <!-- Buttons -->
             <div class="d-flex justify-content-between border-top pt-4">
-              <button type="button" onclick="window.location.href='consent.html'" class="btn btn-outline-secondary px-4" style="border-radius: 8px;">
+              <button type="button" onclick="window.location.href='consent.html'" class="btn btn-outline-secondary px-4"
+                style="border-radius: 8px;">
                 Back
               </button>
-              <button type="submit" class="btn btn-primary px-4" style="background-color: var(--brand-primary); border-color: var(--brand-primary); border-radius: 8px;">
+              <button type="submit" class="btn btn-primary px-4"
+                style="background-color: var(--brand-primary); border-color: var(--brand-primary); border-radius: 8px;">
                 Submit Answers <i class="bi bi-arrow-right ms-2"></i>
               </button>
             </div>
@@ -227,20 +241,27 @@
             <i class="bi bi-x-circle-fill"></i>
           </div>
           <h2 class="fw-bold text-dark mb-4">Study Eligibility Result</h2>
-          <div class="text-start mx-auto p-4 mb-4" style="max-width: 600px; background-color: var(--brand-gray-light); border-radius: 12px; border-left: 5px solid var(--safety-primary);">
+          <div class="text-start mx-auto p-4 mb-4"
+            style="max-width: 600px; background-color: var(--brand-gray-light); border-radius: 12px; border-left: 5px solid var(--safety-primary);">
             <p class="fs-6 text-dark leading-relaxed">
-              Thank you for your interest. Based on your responses, you do not meet the eligibility criteria for this study at this time.
+              Thank you for your interest. Based on your responses, you do not meet the eligibility criteria for this
+              study at this time.
             </p>
             <p class="fs-6 text-dark leading-relaxed mb-0">
-              If you have concerns about your mental health, please contact your General Practitioner (GP) or reach out to a local mental health helpline.
+              If you have concerns about your mental health, please contact your General Practitioner (GP) or reach out
+              to a local mental health helpline.
             </p>
           </div>
-          
-          <div class="alert alert-secondary py-2 px-3 mx-auto text-start" style="max-width: 600px; font-size: 0.8rem; border-radius: 8px;">
-            <i class="bi bi-shield-check me-2"></i> <strong>DPDP Act Data Privacy:</strong> In line with strict data minimisation and storage limitation guidelines, your responses have not been saved on our database and your account will be deleted within 30 days.
+
+          <div class="alert alert-secondary py-2 px-3 mx-auto text-start"
+            style="max-width: 600px; font-size: 0.8rem; border-radius: 8px;">
+            <i class="bi bi-shield-check me-2"></i> <strong>DPDP Act Data Privacy:</strong> In line with strict data
+            minimisation and storage limitation guidelines, your responses have not been saved on our database and your
+            account will be deleted within 30 days.
           </div>
-          
-          <button onclick="window.location.href='index.html'" class="btn btn-outline-secondary px-5 py-2 mt-4" style="border-radius: 8px;">
+
+          <button onclick="window.location.href='index.html'" class="btn btn-outline-secondary px-5 py-2 mt-4"
+            style="border-radius: 8px;">
             Return to Study Home
           </button>
         </div>
@@ -251,12 +272,12 @@
 
   <script src="js/simulation.js"></script>
   <script>
-    document.getElementById('eligibility-form').addEventListener('submit', function(e) {
+    document.getElementById('eligibility-form').addEventListener('submit', function (e) {
       e.preventDefault();
-      
+
       const form = this;
       const errorAlert = document.getElementById('form-error-alert');
-      
+
       // Basic validity check
       if (!form.checkValidity()) {
         errorAlert.classList.remove('d-none');
@@ -266,7 +287,7 @@
 
       // Check Criteria Logic
       let eligible = true;
-      
+
       // Inclusions: must all be 'yes'
       const inclusions = document.querySelectorAll('.inc-chk:checked');
       inclusions.forEach(input => {
@@ -290,4 +311,5 @@
     });
   </script>
 </body>
+
 </html>

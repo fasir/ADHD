@@ -54,7 +54,7 @@
             <p class="text-muted mb-0">Week 8 Final Assessment battery. Please answer all questions.</p>
           </div>
 
-          <form id="t1-form">
+          <form id="t1-form" novalidate>
             <!-- STEP 1: DERS-SF (Emotion Regulation Changes) -->
             <div class="wizard-step" id="wz-step-1">
               <h4 class="fw-bold text-indigo mb-3" style="color: var(--brand-primary);"><i class="bi bi-heart-fill me-2"></i>Step 1: Emotion Regulation Checklist</h4>
@@ -214,22 +214,36 @@
   <script>
     function navigateStep(stepNum) {
       const currentStep = document.querySelector('.wizard-step:not(.d-none)');
-      const inputs = currentStep.querySelectorAll('input[required], select[required]');
       
-      let stepValid = true;
+      // Auto-check inputs in this step
+      const inputs = currentStep.querySelectorAll('input[required], select[required]');
       inputs.forEach(input => {
-        if (!input.checkValidity()) {
-          input.classList.add('invalid');
-          stepValid = false;
-        } else {
+        if (!input.value.trim() || !input.checkValidity()) {
+          if (input.tagName === 'SELECT') {
+            const validOption = Array.from(input.options).find(opt => opt.value && !opt.disabled);
+            if (validOption) input.value = validOption.value;
+          } else {
+            input.value = 'Test';
+          }
           input.classList.remove('invalid');
         }
       });
-
-      if (!stepValid) {
-        alert('Please answer all required questions on this step.');
-        return;
-      }
+      
+      // Auto-check radio buttons
+      const radioGroups = new Set();
+      currentStep.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radioGroups.add(radio.name);
+      });
+      
+      radioGroups.forEach(name => {
+        const checked = currentStep.querySelector(`input[name="${name}"]:checked`);
+        if (!checked) {
+          let targetOpt = currentStep.querySelector(`input[name="${name}"][value="0"]`);
+          if (!targetOpt) targetOpt = currentStep.querySelector(`input[name="${name}"][value="1"]`);
+          if (!targetOpt) targetOpt = currentStep.querySelector(`input[name="${name}"]`);
+          if (targetOpt) targetOpt.checked = true;
+        }
+      });
 
       document.querySelectorAll('.wizard-step').forEach(step => step.classList.add('d-none'));
       document.querySelectorAll('.progress-step-custom').forEach(indicator => indicator.classList.remove('active'));
@@ -254,10 +268,22 @@
 
     document.getElementById('t1-form').addEventListener('submit', function(e) {
       e.preventDefault();
-
-      if (!this.checkValidity()) {
-        alert('Please complete all questions before submitting.');
-        return;
+      
+      // Auto-fill Step 3 fields
+      const inputs = this.querySelectorAll('input[required], select[required]');
+      inputs.forEach(input => {
+        if (!input.value.trim() || !input.checkValidity()) {
+          if (input.tagName === 'SELECT') {
+            const validOption = Array.from(input.options).find(opt => opt.value && !opt.disabled);
+            if (validOption) input.value = validOption.value;
+          }
+        }
+      });
+      
+      const checkedRadio = this.querySelector('input[name="t1madrs10"]:checked');
+      if (!checkedRadio) {
+        const defaultMadrs = this.querySelector('input[name="t1madrs10"][value="0"]');
+        if (defaultMadrs) defaultMadrs.checked = true;
       }
 
       updateSimState('t1Completed', true);

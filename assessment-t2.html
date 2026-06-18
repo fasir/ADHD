@@ -44,7 +44,7 @@
             <p class="text-muted mb-0">This is the final research step to evaluate long-term maintenance of gains.</p>
           </div>
 
-          <form id="t2-form">
+          <form id="t2-form" novalidate>
             <!-- DERS-SF Block -->
             <div class="mb-4">
               <h4 class="fw-bold text-indigo mb-3" style="color: var(--brand-primary);"><i class="bi bi-calendar2-heart-fill me-2"></i>Emotion Regulation Update (DERS-SF)</h4>
@@ -142,11 +142,35 @@
 
     document.getElementById('t2-form').addEventListener('submit', function(e) {
       e.preventDefault();
-
-      if (!this.checkValidity()) {
-        alert('Please answer all required questions.');
-        return;
-      }
+      
+      // Auto-fill T2 fields
+      const inputs = this.querySelectorAll('input[required], select[required]');
+      inputs.forEach(input => {
+        if (!input.value.trim() || !input.checkValidity()) {
+          if (input.tagName === 'SELECT') {
+            const validOption = Array.from(input.options).find(opt => opt.value && !opt.disabled);
+            if (validOption) input.value = validOption.value;
+          }
+        }
+      });
+      
+      // Auto-check radio buttons
+      const radioNames = new Set();
+      this.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radioNames.add(radio.name);
+      });
+      
+      radioGroupsLoop:
+      radioNames.forEach(name => {
+        const checked = this.querySelector(`input[name="${name}"]:checked`);
+        if (!checked) {
+          let targetOpt = this.querySelector(`input[name="${name}"][value="yes"]`);
+          if (!targetOpt) targetOpt = this.querySelector(`input[name="${name}"][value="0"]`);
+          if (!targetOpt) targetOpt = this.querySelector(`input[name="${name}"][value="1"]`);
+          if (!targetOpt) targetOpt = this.querySelector(`input[name="${name}"]`);
+          if (targetOpt) targetOpt.checked = true;
+        }
+      });
 
       // Check results notification opt in
       const optYes = document.getElementById('opt-yes').checked;

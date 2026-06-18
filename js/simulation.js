@@ -219,12 +219,6 @@
     if (currentPage === 'eligibility-b.html') {
       updateSimState('screeningB', true);
       updateSimState('asrsScore', 42);
-      window.location.href = 'upload-docs.html';
-      return;
-    }
-    
-    if (currentPage === 'upload-docs.html') {
-      updateSimState('docsUploaded', true);
       updateSimState('screeningApproved', 'approved');
       if (state.group === 'unassigned') {
         updateSimState('group', 'experimental');
@@ -309,7 +303,6 @@
       { name: "✒️ Informed Consent", url: "consent.html" },
       { name: "📋 Screening A (In/Ex)", url: "eligibility-a.html" },
       { name: "📊 Screening B (ASRS)", url: "eligibility-b.html" },
-      { name: "📁 Upload Documents", url: "upload-docs.html" },
       { name: "🔍 Admin Console", url: "admin-dashboard.html" },
       { name: "🧪 Baseline T0 Survey", url: "assessment-t0.html" },
       { name: "🧬 Exp. Dashboard", url: "dashboard-experimental.html" },
@@ -324,11 +317,10 @@
       { id: 'start', label: '1. Home / Register', urls: ['index.html', 'register.html', 'login.html'], active: ['index.html', 'register.html', 'login.html'].includes(currentPage), completed: state.registered },
       { id: 'consent', label: '2. Informed Consent', urls: ['pis.html', 'consent.html'], active: ['pis.html', 'consent.html'].includes(currentPage), completed: state.consented },
       { id: 'screening', label: '3. Eligibility Screening', urls: ['eligibility-a.html', 'eligibility-b.html'], active: ['eligibility-a.html', 'eligibility-b.html'].includes(currentPage), completed: state.screeningB },
-      { id: 'verify', label: '4. Diagnosis Verification', urls: ['upload-docs.html', 'admin-dashboard.html'], active: ['upload-docs.html', 'admin-dashboard.html'].includes(currentPage), completed: state.screeningApproved === 'approved' },
-      { id: 'baseline', label: '5. Baseline (T0) Survey', urls: ['assessment-t0.html'], active: ['assessment-t0.html'].includes(currentPage), completed: state.t0Completed },
-      { id: 'dashboard', label: '6. Active Period', urls: ['dashboard-experimental.html', 'dashboard-control.html'], active: ['dashboard-experimental.html', 'dashboard-control.html'].includes(currentPage), completed: state.m1Completed },
-      { id: 't1', label: '7. Week 8 (T1) Survey', urls: ['assessment-t1.html', 'report.html'], active: ['assessment-t1.html', 'report.html'].includes(currentPage), completed: state.t1Completed },
-      { id: 't2', label: '8. 3-Month Follow-Up (T2)', urls: ['assessment-t2.html', 'study-complete.html'], active: ['assessment-t2.html', 'study-complete.html'].includes(currentPage), completed: state.t2Completed }
+      { id: 'baseline', label: '4. Baseline (T0) Survey', urls: ['assessment-t0.html'], active: ['assessment-t0.html'].includes(currentPage), completed: state.t0Completed },
+      { id: 'dashboard', label: '5. Active Period', urls: ['dashboard-experimental.html', 'dashboard-control.html'], active: ['dashboard-experimental.html', 'dashboard-control.html'].includes(currentPage), completed: state.m1Completed },
+      { id: 't1', label: '6. Week 8 (T1) Survey', urls: ['assessment-t1.html', 'report.html'], active: ['assessment-t1.html', 'report.html'].includes(currentPage), completed: state.t1Completed },
+      { id: 't2', label: '7. 3-Month Follow-Up (T2)', urls: ['assessment-t2.html', 'study-complete.html'], active: ['assessment-t2.html', 'study-complete.html'].includes(currentPage), completed: state.t2Completed }
     ];
 
     let pageOptionsHtml = '';

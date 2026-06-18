@@ -112,13 +112,14 @@
           } else if (state.group === 'control') {
             window.location.href = 'dashboard-control.html';
           } else {
-            // Unassigned baseline complete: awaiting allocation or admin verification
-            window.location.href = 'upload-docs.html';
+            // If group is unassigned, randomize now
+            const groups = ['experimental', 'control'];
+            const allocatedGroup = groups[Math.floor(Math.random() * 2)];
+            updateSimState('group', allocatedGroup);
+            window.location.href = allocatedGroup === 'experimental' ? 'dashboard-experimental.html' : 'dashboard-control.html';
           }
-        } else if (state.docsUploaded) {
-          window.location.href = 'upload-docs.html';
         } else if (state.screeningB) {
-          window.location.href = 'upload-docs.html';
+          window.location.href = 'assessment-t0.html';
         } else if (state.screeningA === 'eligible') {
           window.location.href = 'eligibility-b.html';
         } else if (state.consented) {
